@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraveHub - Premium Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="images/logo.png" alt="CraveHub Logo" class="site-logo">
+                <h1 class="logo-text">CraveHub</h1>
+            </div>
+            <nav id="nav-links">
+                <!-- Populated by JS -->
+            </nav>
+            <div style="display: flex; align-items: center;">
+                <div class="cart-icon" onclick="openCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                </button>
+                <div class="hamburger" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Savor the Taste of<br><span class="highlight">Perfection</span></h1>
+            <p>Order your favorite meals from the best restaurants in town. Fast delivery, hot food, and great service.
+            </p>
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="menu-search" placeholder="Search for food (e.g., Pizza, Burger)..."
+                    onkeyup="filterMenu()">
+            </div>
+            <button class="btn btn-primary" onclick="scrollToMenu()">View Menu</button>
+        </div>
+        <div class="hero-image-container">
+            <img src="images/restaurant-pickup.png" alt="Delicious Food" class="hero-image floating">
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+            <h3>Fast Delivery</h3>
+            <p>Delivery within 30 minutes</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+            <h3>Fresh Food</h3>
+            <p>Made with high quality ingredients</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-tags"></i></div>
+            <h3>Best Offers</h3>
+            <p>Competitive prices and discounts</p>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="container" id="main-menu">
+        <div class="section-header-container">
+            <h2 class="section-title">Our Menu</h2>
+            <p class="section-subtitle">Hand-picked items just for you</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="category-filters">
+            <button class="cat-btn active" onclick="filterCategory('all')">All</button>
+            <button class="cat-btn" onclick="filterCategory('pizza')">🍕 Pizza</button>
+            <button class="cat-btn" onclick="filterCategory('burger')">🍔 Burger</button>
+            <button class="cat-btn" onclick="filterCategory('dessert')">🍰 Dessert</button>
+            <button class="cat-btn" onclick="filterCategory('tacos')">🌮 Tacos</button>
+        </div>
+
+        <div id="menu-container" class="card-grid">
+            <!-- Skeletons (Initial State) -->
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </div>
+    </div>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-btn" onclick="closeCart()">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Cart items loaded here -->
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total">Total: ₹<span id="cart-total">0</span></div>
+            <button class="btn btn-checkout">Checkout</button>
+        </div>
+    </div>
+    <div id="overlay" class="overlay" onclick="closeCart()"></div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CraveHub</h3>
+                <p>Best food delivery service in the city.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: support@cravehub.com</p>
+                <p>Phone: +91 123 456 7890</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CraveHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkLogin();
+            fetchMenu();
+        });
+    </script>
+</body>
+
+</html>

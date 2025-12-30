@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraveHub Admin - Management Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="auth-form glass-panel" style="margin-top: 5rem;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <i class="fas fa-lock" style="font-size: 3rem; color: var(--primary-color);"></i>
+        </div>
+        <h2 style="text-align: center; color: var(--secondary-color)">Admin Portal</h2>
+        <form onsubmit="adminLogin(event)">
+            <div class="form-group">
+                <label>Admin ID</label>
+                <input type="text" name="username" required placeholder="Enter ID">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="Enter Password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+        </form>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" style="display: none;">
+        <div class="admin-container">
+            <div class="sidebar glass-panel">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <i class="fas fa-hamburger" style="font-size: 2.5rem; color: var(--primary-color);"></i>
+                </div>
+                <h2>CraveHub</h2>
+                <ul class="sidebar-menu">
+                    <li><a href="#" onclick="showSection('orders')" class="active"><i class="fas fa-shopping-bag"></i>
+                            Orders</a></li>
+                    <li><a href="#" onclick="showSection('menu')"><i class="fas fa-utensils"></i> Manage Menu</a></li>
+                    <li><a href="#" onclick="showSection('employees')"><i class="fas fa-users"></i> Employees</a></li>
+                    <li><a href="#" onclick="adminLogout()" style="color: #e74c3c;"><i class="fas fa-sign-out-alt"></i>
+                            Logout</a></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+
+                <!-- Orders Section -->
+                <div id="orders-section">
+                    <!-- Analytics Section -->
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <h3>Total Revenue</h3>
+                            <p id="stat-revenue">₹0</p>
+                            <i class="fas fa-rupee-sign"
+                                style="position: absolute; right: 20px; bottom: 20px; font-size: 3rem; opacity: 0.1;"></i>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Orders</h3>
+                            <p id="stat-orders">0</p>
+                            <i class="fas fa-shopping-cart"
+                                style="position: absolute; right: 20px; bottom: 20px; font-size: 3rem; opacity: 0.1;"></i>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Customers</h3>
+                            <p id="stat-customers">0</p>
+                            <i class="fas fa-users"
+                                style="position: absolute; right: 20px; bottom: 20px; font-size: 3rem; opacity: 0.1;"></i>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title" style="text-align: left; font-size: 2rem; margin-bottom: 1.5rem;">Recent
+                        Orders</h2>
+
+                    <div class="table-container glass-panel">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Item</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <!-- JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Menu Section -->
+                <div id="menu-section" style="display: none;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2 class="section-title" style="margin: 0; font-size: 2rem; text-align: left;">Menu Management
+                        </h2>
+                        <button class="btn btn-primary" onclick="openMenuModal()"
+                            style="width: auto; padding: 0.8rem 1.5rem;"><i class="fas fa-plus"></i> Add New
+                            Item</button>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="menu-table-body">
+                                <!-- JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Menu Modal -->
+    <div id="menu-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 id="modal-title" style="margin: 0; color: var(--secondary-color);">Add Menu Item</h3>
+                <span class="close-btn" onclick="closeMenuModal()" style="font-size: 1.5rem;">&times;</span>
+            </div>
+
+            <form onsubmit="saveMenuItem(event)">
+                <input type="hidden" id="menu-id">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="menu-name" required placeholder="e.g. Spicy Chicken Burger">
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="menu-price" required placeholder="e.g. 199">
+                </div>
+                <div class="form-group">
+                    <label>Image Filename</label>
+                    <input type="text" id="menu-image" placeholder="ordered-food.jpg">
+                    <small style="color: var(--light-text); display: block; margin-top: 5px;">File must exist in images
+                        folder</small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Save Item</button>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
