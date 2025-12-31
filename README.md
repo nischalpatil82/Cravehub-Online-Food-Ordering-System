@@ -86,6 +86,12 @@ Follow these instructions to get the project up and running on your local machin
 2. Open `index.html` in your browser.
    - *Pro Tip: Use the "Live Server" extension in VS Code for the best experience.*
 
+### **5. Accessing the Admin Portal**
+1. Open `admin.html` in your browser.
+2. Log in with the default credentials:
+   - **Username**: `admin`
+   - **Password**: `admin123`
+
 ---
 
 ## 📡 API Endpoints
@@ -102,6 +108,20 @@ Follow these instructions to get the project up and running on your local machin
 
 ## 📸 Screenshots
 *(Add your screenshots here after uploading the project)*
+
+---
+
+## ❓ Troubleshooting
+
+- **Images not loading?**
+  - Ensure the `Frontend/images` directory has the correct images.
+  - Verify that the image filenames in your database match the files in the folder.
+- **Backend connection failed?**
+  - Check the browser console (F12) for CORS or network errors.
+  - Confirm the backend is running on `http://localhost:8080`.
+- **Database connection errors?**
+  - Double-check your `application.properties` username and password.
+  - Ensure your MySQL server is running.
 
 ---
 
